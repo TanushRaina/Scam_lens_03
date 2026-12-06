@@ -1,48 +1,383 @@
-# ScamLens 3.0 — Clarity before you click
 
-A local-first, explainable fraud risk assessment workspace. This development release builds on ScamLens 2.0; it is not a guarantee of safety or independently validated security software.
+<div align="center">
 
-## Quick start (Windows, macOS, Linux)
+# 🛡️ ScamLens 3.0
 
-Install Node.js 20 or newer if necessary. Extract the full source archive, open a terminal in the `ScamLens-3.0` folder and run `npm start`. Open http://127.0.0.1:4173/ in your browser. The compiled website is already included, so no package installation is needed to run it.
+### Private. Explainable. Intelligent.
 
-For source development, `npm ci` installs TypeScript (requires npm registry access); `npm run build` recompiles the site; `npm test` rebuilds and runs all Node tests. The build can also use a globally installed TypeScript compiler. `npm run train:model` regenerates the deterministic experimental classifier and rebuilds. The compiled model is already included.
+A privacy-first, hybrid AI-powered cybersecurity platform for digital scam detection and fraud investigation.
 
-## Deploy the website
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Website-00C7B7?style=for-the-badge&logo=netlify)](https://ornate-puppy-991e1e.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/TanushRaina/Scam_lens_03)
 
-Extract the deployment ZIP and upload the **dist** folder to Netlify Drop. Alternatively, publish `dist/` to any HTTPS static host. GitHub Pages can host the same relative-path assets, but it does not automatically apply Netlify's `_headers` rules. The HTML includes a restrictive CSP. Use HTTPS for production. No server-side analysis, API keys, accounts or database are required. Offline install infrastructure is present; real-browser installation and update behavior still need acceptance testing.
+![Version](https://img.shields.io/badge/Version-3.0_Beta-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Privacy](https://img.shields.io/badge/Privacy-Local_First-green)
+![Tests](https://img.shields.io/badge/Development_Tests-282_Passed-green)
 
-## What is included
+**Clarity before you click.**
 
-- Original 65-rule TypeScript detector, structural URL analysis, evidence highlights, contextual mitigations and mathematical trace.
-- Message, URL, conversation, email-header and decoded QR/UPI inspection; never open suspicious destinations automatically.
-- Responsive browser workspace, private minimized reports, history/filtering, JSON/PNG exports, internal benchmark.
-- Experimental locally trained binary logistic regression classifier using 2,048 hashed word and character n-gram features. The model learns weights from the original 95 curated examples. The model abstains for short inputs, URL-only analysis and predominantly Devanagari text. Scores are uncalibrated. The conservative hybrid is separate from the primary heuristic verdict and never turns a below-high rule verdict into high risk or reduces the rule score.
-- Clickable evidence relationship map, and explicit two-message similarity comparison. Similarity does not prove shared origin or fraud. No persistent fingerprints or raw text are stored by these features.
-- Synthetic challenge comparison in the Benchmark Lab. The original dataset is training data for the model, not an independent ML benchmark. The 24 new synthetic scenario descriptions are distinct from training but not a real-world sample. Model performance is poor: 54.2% accuracy with 11 false positives out of 12 legitimate examples; the hybrid does not improve high-risk classification. Do not rely on the model alone.
-- An unpacked Chromium Manifest V3 extension package and optional desktop Vision companion. See below.
+</div>
 
-## ScamLens Shield — unpacked extension
+---
 
-Extract the separately provided extension ZIP, or use `extension-build/` in the full source archive. In Brave open `brave://extensions`, Chrome `chrome://extensions`, or Edge `edge://extensions`. Enable Developer mode, select **Load unpacked** and choose the `extension-build` directory containing `manifest.json`. Click the extension toolbar icon to open the workspace; right-click selected text or a link to transfer that selection into the workspace for review. Click Analyze after reviewing. No broad host permissions or automatic page inspection; selection is temporarily held in extension session storage with a random one-time handoff token, removed when consumed or by periodic cleanup. The extension implementation is packaged and its background handoff was unit-tested with a mocked Chrome API; real installation and browser-store publication have not been tested here. This is not a published extension.
+## 🌐 Live Demo
 
-Rebuild with `npm run build:extension`.
+**Website:** https://ornate-puppy-991e1e.netlify.app/
 
-## ScamLens Vision — optional native offline OCR and QR extraction
+**Repository:** https://github.com/TanushRaina/Scam_lens_03
 
-The static website cannot perform general OCR in this release. A separate, real local desktop tool uses Tesseract and OpenCV; it never opens QR destinations or uploads image content. Install Python 3.10+ with Tkinter (for the GUI), and install Tesseract OCR with English language data (add Hindi `hin` language data if needed). For Windows, use an independently trusted Tesseract installer and add its directory to PATH, or set `TESSERACT_CMD` to the executable. Install the Python dependencies in a virtual environment using `python -m pip install -r vision/requirements.txt` (network required for installation, not extraction). No paid service is required. Run `python vision/vision.py` for a local GUI, choose OCR or QR, select an image and review extracted content. Copy the result into the matching ScamLens input mode or save a text file and import it. CLI examples:
+---
 
+## 📖 Overview
+
+ScamLens 3.0 is an experimental cybersecurity platform designed to help individuals recognize suspicious messages, phishing links, fraudulent payment requests, malicious email indicators and social engineering patterns.
+
+Unlike conventional keyword-based scam checkers, ScamLens combines heuristic detection, mathematical risk scoring, natural language processing and local machine learning to generate explainable risk assessments.
+
+The core analysis engine operates locally without requiring a dedicated backend, cloud database or paid API.
+
+## 🎯 Objectives
+
+- Improve awareness of digital fraud.
+- Identify suspicious content before users interact with it.
+- Provide transparent and explainable risk assessments.
+- Protect user privacy through local processing.
+- Explore practical applications of AI and machine learning in cybersecurity.
+- Provide an accessible fraud investigation workspace.
+
+## ✨ Core Features
+
+| Feature | Description |
+|---|---|
+| Message Analysis | Detect suspicious SMS and WhatsApp messages |
+| URL Analysis | Examine suspicious domains and phishing indicators |
+| Email Analysis | Investigate email headers and sender information |
+| Conversation Intelligence | Analyze suspicious conversation patterns |
+| QR and UPI Analysis | Inspect decoded QR content and payment requests |
+| Machine Learning | Generate local ML-based classification scores |
+| Hybrid Detection | Combine heuristic and ML signals |
+| Evidence Mapping | Visualize relationships between detected indicators |
+| Scam Fingerprinting | Compare suspicious messages for similarities |
+| Screenshot OCR | Extract screenshot text using an offline companion |
+| Browser Extension | Analyze selected browser content |
+| Risk Explanation | Understand why content was flagged |
+| Research Laboratory | Compare detection approaches and benchmarks |
+| Report Management | Manage local investigation history and exports |
+| Responsive Interface | Desktop and mobile layouts with theme support |
+
+## 🧠 Detection Architecture
+
+ScamLens uses three complementary detection approaches.
+
+### 1. Heuristic Detection Engine
+
+The rule-based engine contains 65 detection rules covering indicators such as:
+
+- Social engineering
+- Psychological manipulation
+- Credential theft
+- Financial fraud
+- Brand impersonation
+- Suspicious payment requests
+- Domain manipulation
+- India-specific scam patterns
+
+### 2. Machine Learning Engine
+
+The experimental ML engine uses a trained logistic regression classifier.
+
+Key components:
+
+- Natural language processing
+- Word and character n-grams
+- 2,048-dimensional feature representation
+- Local model inference
+- Reproducible model training
+
+No external generative AI API is required for inference.
+
+### 3. Hybrid Detection Engine
+
+The hybrid engine combines rule-based and machine learning signals.
+
+The experimental ML model is intentionally prevented from overriding established high-risk warnings.
+
+Risk scores are heuristic indicators, not calibrated probabilities of fraud.
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User Input] --> B[Input Processing]
+    B --> C[Heuristic Detection Engine]
+    B --> D[Machine Learning Engine]
+    C --> E[Hybrid Risk Assessment]
+    D --> E
+    E --> F[Evidence Extraction]
+    F --> G[Explainable Risk Report]
+    G --> H[Protective Recommendations]
+    G --> I[Local Report Management]
 ```
-python vision/vision.py screenshot.png --mode ocr --lang eng
-python vision/vision.py qr.png --mode qr
+
+## 🔬 Algorithms and Techniques
+
+| Algorithm | Application |
+|---|---|
+| Logistic Regression | Experimental text classification |
+| Noisy-OR | Risk score aggregation |
+| Levenshtein Distance | String similarity |
+| N-gram Extraction | Text feature representation |
+| Unicode Normalization | Obfuscated text analysis |
+| Homoglyph Detection | Suspicious character detection |
+| Domain Parsing | URL structure analysis |
+| Text Similarity | Scam fingerprint comparison |
+| Optical Character Recognition | Screenshot text extraction |
+
+## 🧩 ScamLens Modules
+
+### ScamLens Intelligence
+
+Local machine learning and hybrid risk assessment.
+
+### ScamLens Vision
+
+Offline screenshot OCR and QR extraction using Tesseract and OpenCV.
+
+### ScamLens Shield
+
+A Manifest V3 browser extension designed for Chromium-based browsers, including Brave, Chrome and Edge.
+
+### ScamLens Investigator
+
+Conversation analysis, evidence mapping and suspicious message comparison.
+
+### ScamLens Research Lab
+
+Detection benchmarking, model comparison and performance evaluation.
+
+## 💻 Technology Stack
+
+### Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+- TypeScript
+
+### Artificial Intelligence and Data Science
+
+- Python
+- Logistic Regression
+- Natural Language Processing
+- Feature Extraction
+- Statistical Classification
+
+### Computer Vision
+
+- Tesseract OCR
+- OpenCV
+
+### Browser Technologies
+
+- Web Workers
+- Service Workers
+- LocalStorage
+- Manifest V3
+
+### Development and Deployment
+
+- Node.js
+- npm
+- Git
+- GitHub
+- GitHub Actions
+- Netlify
+
+## 🔐 Privacy and Security
+
+ScamLens follows a local-first architecture.
+
+- No mandatory cloud processing of submitted content.
+- No dedicated backend database.
+- No mandatory paid APIs.
+- No automatic navigation to suspicious destinations.
+- Minimal report data retention.
+- Input validation and size restrictions.
+- Background analysis using Web Workers.
+- Content Security Policy support.
+
+Local storage is not encrypted. Users should avoid submitting unnecessary sensitive information.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git (optional)
+
+### Clone the repository
+
+```bash
+git clone https://github.com/TanushRaina/Scam_lens_03.git
+cd Scam_lens_03
 ```
 
-The CLI OCR and QR implementation was tested using generated images; the GUI and Windows installation are not independently verified. Recognition errors are possible; verify extracted text. OCR bounding-box overlays, integrated web OCR, camera QR scanning and reliable Hindi detection are not implemented. The web app retains the previous browser-dependent native QR feature.
+### Start the application
 
-## Verification and limits
+```bash
+npm start
+```
 
-See `docs/VERIFICATION.md` and `verification/` for test logs, challenge metrics, browser screenshots and reproducible smoke-test scripts. No live reputation or full MIME parsing, no automatic blocking, no independent real-world accuracy dataset, no native mobile app. The managed Chromium environment cannot navigate to a production HTTP page; an isolated DOM fixture used the actual compiled worker but does not verify actual browser installation, service workers or downloads. npm registry DNS was unavailable in this environment, so no new browser OCR dependency was installed. Static HTTP serving was checked separately.
+Open:
 
-## Source organization
+http://127.0.0.1:4173/
 
-`src/engine/` engine and intelligence; `src/data/` datasets and trained weights; `web/` interface and worker; `scripts/` build/training/serve; `extension/` MV3 source; `vision/` optional Python extractor; `tests/core/` automated tests; `dist/` ready website. Public Suffix List attribution and MPL license are in `docs/`. The original author's source has no explicit repository-wide license in the supplied version; choose an appropriate license before public redistribution of modifications. Verify dependency and data licenses for commercialization.
+### Install development dependencies
+
+```bash
+npm ci
+```
+
+### Build the application
+
+```bash
+npm run build
+```
+
+### Run automated tests
+
+```bash
+npm test
+```
+
+The OCR companion requires additional Python dependencies and a local Tesseract installation.
+
+## 🧪 Testing and Evaluation
+
+Development and QA testing recorded the following results:
+
+| Metric | Result |
+|---|---:|
+| Heuristic detection rules | 65 |
+| JavaScript tests passed | 277 |
+| Python tests passed | 5 |
+| Total automated tests passed | 282 |
+| Automated test failures | 0 |
+| Original regression dataset | 95 messages |
+| ML feature dimensions | 2,048 |
+
+### Detection Performance
+
+The original curated regression dataset achieved 100% rule-based classification accuracy at the selected high-risk threshold.
+
+A separate 24-scenario synthetic challenge produced:
+
+| Detection Method | Accuracy |
+|---|---:|
+| Rule-based | 62.5% |
+| Machine Learning | 54.2% |
+| Hybrid | 62.5% |
+
+These results demonstrate the need for larger independent datasets and improved detection generalization.
+
+The original regression result must not be interpreted as real-world scam detection accuracy.
+
+## 📈 Project Evolution
+
+| Feature | 1.0 | 2.0 | 3.0 |
+|---|:---:|:---:|:---:|
+| Heuristic Detection | ✓ | ✓ | ✓ |
+| URL Analysis | ✓ | ✓ | ✓ |
+| Enhanced UI | — | ✓ | ✓ |
+| Email Analysis | — | ✓ | ✓ |
+| Conversation Intelligence | — | ✓ | ✓ |
+| QR Payload Analysis | — | ✓ | ✓ |
+| Machine Learning | — | — | ✓ |
+| Hybrid Detection | — | — | ✓ |
+| Evidence Mapping | — | — | ✓ |
+| Scam Fingerprinting | — | — | ✓ |
+| Offline OCR Companion | — | — | ✓ |
+| Browser Extension | — | — | Implemented |
+
+## ⚠️ Current Limitations
+
+ScamLens 3.0 is an experimental development release.
+
+- The ML model requires a larger and more diverse training dataset.
+- Independent real-world detection accuracy has not been established.
+- Browser-integrated screenshot OCR is not currently implemented.
+- Screenshot OCR requires a separate desktop companion.
+- Browser extension installation requires further acceptance testing.
+- Full offline PWA functionality requires additional verification.
+- Cross-browser compatibility is not fully established.
+- Live threat intelligence is not currently integrated.
+- Independent penetration testing has not been performed.
+
+## 🔮 Future Roadmap
+
+- [ ] Larger independently sourced training datasets
+- [ ] Improved machine learning accuracy
+- [ ] Browser-integrated OCR
+- [ ] Advanced multilingual detection
+- [ ] Optional live threat intelligence
+- [ ] Enhanced accessibility
+- [ ] Cross-browser compatibility testing
+- [ ] Independent security assessment
+- [ ] Improved offline application support
+
+## 🎓 Academic Background
+
+ScamLens was developed as an academic cybersecurity and artificial intelligence project.
+
+The project demonstrates practical applications of:
+
+- Artificial Intelligence
+- Machine Learning
+- Data Science
+- Cybersecurity
+- Data Structures and Algorithms
+- Natural Language Processing
+- Computer Vision
+- Software Engineering
+- Web Development
+
+## 👨‍💻 Developer
+
+**Tanush Raina**
+
+B.Tech Computer Science and Engineering — AI & ML
+
+Model Institute of Engineering and Technology (MIET), Jammu
+
+GitHub: https://github.com/TanushRaina
+
+## 🤝 Contributions
+
+Suggestions, bug reports and constructive feedback are welcome.
+
+Contributors are encouraged to focus on detection reliability, privacy, accessibility and transparent evaluation.
+
+## ⚖️ Disclaimer
+
+ScamLens is an experimental educational cybersecurity tool.
+
+Its assessments do not guarantee that content is safe or fraudulent. Users should independently verify suspicious requests through official channels.
+
+ScamLens should not be used as the sole basis for financial or security decisions.
+
+---
+
+<div align="center">
+
+### 🛡️ ScamLens 3.0
+
+**Think before you trust. Verify before you click.**
+
+Built with a focus on privacy, explainability and digital safety.
+
+⭐ Star this repository if you find the project useful.
+
+</div>
