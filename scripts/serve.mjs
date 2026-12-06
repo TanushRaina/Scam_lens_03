@@ -1,0 +1,7 @@
+import { createServer } from 'node:http';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { resolve, sep, extname } from 'node:path';
+const root=resolve('dist');if(!existsSync(resolve(root,'index.html'))){console.error('dist/ missing. Run npm run build first.');process.exit(1);}
+const port=Number(process.env.PORT||4173);if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid PORT.');
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
+const server=createServer((req,res)=>{try{if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const file=resolve(root,'.'+(path==='/'?'/index.html':path));if(!file.startsWith(root+sep)||!existsSync(file)||!statSync(file).isFile()){res.writeHead(404);res.end('Not found');return;}res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Cache-Control':'no-cache'});if(req.method==='HEAD'){res.end();return;}createReadStream(file).pipe(res);}catch{res.writeHead(400);res.end('Bad request');}});server.listen(port,'127.0.0.1',()=>console.log(`ScamLens running at http://127.0.0.1:${port}/`));

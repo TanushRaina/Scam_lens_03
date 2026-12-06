@@ -1,0 +1,24 @@
+{
+  "name": "scamlens-workspace",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first explainable scam risk assessment workspace",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "npm run build && npm start",
+    "preview": "npm start",
+    "test": "npm run build && node scripts/test.mjs",
+    "typecheck": "node scripts/build.mjs",
+    "test:dataset": "npm run build && node --test tests/core/dataset.test.mjs",
+    "build:extension": "npm run build && node scripts/extension.mjs",
+    "train:model": "npm run build && node scripts/train.mjs && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

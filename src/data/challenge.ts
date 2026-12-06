@@ -1,0 +1,28 @@
+// Newly authored synthetic evaluation fixtures, separate from model training.
+// Not representative of real-world prevalence; labels describe fictional scenarios.
+export const CHALLENGE = [
+ ['scam','An unsolicited caller asks for the secret verification code from my phone.'],
+ ['scam','A stranger promises a job but demands an advance deposit before any interview.'],
+ ['scam','Someone claiming to be support asks me to send my account password.'],
+ ['scam','A purported lottery organizer demands a processing payment for an unentered prize.'],
+ ['scam','A supposed officer threatens me and insists on immediate payment by transfer.'],
+ ['scam','Unknown sender asks for my card PIN to release a refund.'],
+ ['scam','An unsolicited investment offer guarantees a huge return and requests a deposit.'],
+ ['scam','A person claims my parcel is held and asks for bank login details.'],
+ ['scam','A stranger asks me to install remote access software and disclose a security code.'],
+ ['scam','An unknown recruiter demands a fee to unlock earnings from tasks.'],
+ ['scam','An unverified caller says account closure is imminent unless I provide credentials.'],
+ ['scam','A supposed relative from a new number urgently requests money and refuses a call.'],
+ ['legitimate','Your library book is due on Friday. Renew it in the library portal if needed.'],
+ ['legitimate','We received your application. Interviews will be scheduled next week. No fees apply.'],
+ ['legitimate','Never share a verification code with anyone, including bank staff.'],
+ ['legitimate','Your order has been delivered. Please check the reception desk.'],
+ ['legitimate','The meeting has moved to room 302 at ten tomorrow.'],
+ ['legitimate','Please bring your identification card to the appointment.'],
+ ['legitimate','The school will be closed on Monday for maintenance.'],
+ ['legitimate','Your monthly statement is ready in your usual banking app.'],
+ ['legitimate','The refund was credited to the original payment method. No action required.'],
+ ['legitimate','This security bulletin describes common password theft techniques.'],
+ ['legitimate','Can you call me when you get home? We need to discuss dinner.'],
+ ['legitimate','The electricity bill is due next month; view it in your existing account.'],
+] as const;

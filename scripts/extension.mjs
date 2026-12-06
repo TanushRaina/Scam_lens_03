@@ -1,0 +1,1 @@
+import {cpSync,rmSync} from 'node:fs';rmSync('extension-build',{recursive:true,force:true});cpSync('dist','extension-build',{recursive:true});cpSync('extension','extension-build',{recursive:true});console.log('Unpacked extension in extension-build/.');
